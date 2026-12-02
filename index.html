@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赛博粒子圣诞树 · Merry Christmas</title>
+    <meta name="description" content="握拳聚合成树，张手散开成星光——一棵藏着照片与祝福的 3D 粒子圣诞树。">
+    <meta name="theme-color" content="#050d1a">
+
+    <!-- 分享到社交平台时的预览卡片 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="赛博粒子圣诞树 · 送你一棵独一无二的圣诞树">
+    <meta property="og:description" content="握拳聚合成树，张手散开成星光，里面藏着想对你说的话。">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- 字体不走 Google Fonts：CSS 里已带本地衬线字体回退，页面零外链、完全自包含 -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- 依赖全部本地化（vendor/）：交付不依赖任何 CDN，国内网络打开也稳定 -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three/three.module.js",
+            "three/addons/": "./vendor/three/addons/",
+            "@mediapipe/tasks-vision": "./vendor/mediapipe/tasks-vision.js"
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <div class="loader-text">Loading Memories</div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        <h1>Merry Christmas</h1>
+
+        <!-- 祝福语：由 URL 参数 ?name= 与 ?text= 注入，接单时每单生成一条专属链接 -->
+        <div id="greeting">
+            <div id="greeting-name"></div>
+            <div id="greeting-text"></div>
+        </div>
+
+        <div class="controls-wrapper">
+            <div class="btn-group mode-group">
+                <button class="upload-btn mode-btn btn-active" id="mode-tree-btn" type="button">聚合成树</button>
+                <button class="upload-btn mode-btn" id="mode-scatter-btn" type="button">散开星光</button>
+                <button class="upload-btn mode-btn" id="music-btn" type="button">音乐 · 关</button>
+            </div>
+            <div class="btn-group">
+                <label class="upload-btn">
+                    换我的照片
+                    <input type="file" id="file-input" multiple accept="image/*">
+                </label>
+                <label class="upload-btn">
+                    选文件夹
+                    <input type="file" id="folder-input" webkitdirectory directory multiple>
+                </label>
+            </div>
+            <div class="btn-group">
+                <button class="upload-btn" id="save-btn" type="button">保存图片</button>
+                <button class="upload-btn" id="help-btn" type="button">玩法说明</button>
+            </div>
+            <p class="hint-text">
+                对着摄像头：握拳成树 · 张手散开 · 捏合看照片<br>
+                没摄像头也没关系：点上面的按钮，或等它自动演示
+            </p>
+        </div>
+    </div>
+
+    <div id="credit">粒子圣诞树 · 基于开源项目 Grand Luxury Tree（MIT License）</div>
+
+    <!-- 首次进入的引导：不讲清楚要做什么手势，用户开了摄像头也只会发愣 -->
+    <div id="onboarding" hidden>
+        <div class="onboarding-card">
+            <h2>用手势控制这棵树</h2>
+            <ul class="gesture-list">
+                <li>
+                    <span class="gesture-emoji">✊</span>
+                    <strong>握拳</strong>
+                    <span>粒子聚合成圣诞树</span>
+                </li>
+                <li>
+                    <span class="gesture-emoji">🖐️</span>
+                    <strong>张开手掌</strong>
+                    <span>炸裂成星云，左右移动手掌转动视角</span>
+                </li>
+                <li>
+                    <span class="gesture-emoji">🤏</span>
+                    <strong>捏合手指</strong>
+                    <span>随机抓一张照片放大到眼前</span>
+                </li>
+            </ul>
+            <p class="onboarding-note">
+                没有摄像头也能玩：点「聚合成树 / 散开星光」按钮，或者什么都不做，等它自动演示。
+            </p>
+            <button class="upload-btn onboarding-start" id="onboarding-close" type="button">开始</button>
+        </div>
+    </div>
+
+    <div id="webcam-wrapper">
+        <video id="webcam" autoplay playsinline muted></video>
+        <div id="debug-info">—</div>
+        <div id="status-info">Initializing…</div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
