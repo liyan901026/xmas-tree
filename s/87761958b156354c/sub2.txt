@@ -1,1 +1,0 @@
-vless://f1c9e628-b467-4cba-b930-bdd82af71b63@198.44.21.42:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=5TB1LclYnaEtl3I0b5XWAXeH23Bh7vJLOs-EiL4GAUE&sid=c11bc80522d914e9&type=tcp#racknerd-ladder
